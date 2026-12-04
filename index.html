@@ -3,166 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="会員登録なしで使える無料の家計簿。iPhone・Android向けに近日公開予定です。">
+  <title>かんたん家計簿 | 無料・会員登録不要の家計簿アプリ</title>
+  <meta name="description" content="毎日の家計管理を、もっとかんたんに。無料・会員登録不要・端末内保存の家計簿アプリ。iPhone・Android向けに近日公開予定です。">
   <link rel="canonical" href="https://kantan-apps.github.io/kakeibo/">
-  <title>かんたん家計簿</title>
-  <style>
-:root {
-  color-scheme: light;
-  --ink: #102943; --muted: #405971; --accent: #174f91;
-  --line: #d4e3f2; --ice: #edf6ff; --paper: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  color: var(--ink); background: var(--paper); line-height: 1.8;
-}
-* { box-sizing: border-box; }
-body { margin: 0; overflow-wrap: anywhere; }
-a { color: var(--accent); text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: .15em; }
-:focus-visible { outline: 3px solid #2769bc; outline-offset: 4px; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.45; }
-p + p { margin-top: .85rem; }
-.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-.skip { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .5rem 1rem; background: white; transform: translateY(-180%); }
-.skip:focus { transform: none; }
-header { border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; gap: .2rem 1.25rem; justify-content: space-between; flex-wrap: wrap; padding-block: .7rem; }
-.brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; color: var(--ink); text-decoration: none; min-height: 44px; }
-.mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .65rem; background: #245b99; color: white; font-size: .875rem; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding: 0; margin: 0; list-style: none; }
-nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; color: var(--ink); text-decoration: none; }
-nav a:hover, nav [aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
-.hero { background: linear-gradient(115deg, #f7fbff, #e7f3ff); border-bottom: 1px solid var(--line); }
-.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.8rem, 8vw, 6.75rem); }
-.status { color: var(--accent); font-size: .9rem; font-weight: 700; margin-bottom: .65rem; }
-.hero h1 { font-size: clamp(2rem, 5.4vw, 4.4rem); letter-spacing: -.045em; }
-.lead { margin-top: 1rem; max-width: 31rem; color: var(--muted); }
-.button { display: inline-flex; align-items: center; margin-top: 1.3rem; padding: .65rem 1.15rem; border-radius: .6rem; background: #204f87; color: white; font-weight: 700; text-decoration: none; }
-.button:hover { background: #123d6e; }
-figure { margin: 0; }
-/* Light theme of the app's monthly balance card. */
-.sample {
-  padding: 1rem;
-  background: #fff;
-  color: #171d1b;
-  border: 1px solid #bfc9c4;
-  border-radius: .75rem;
-}
-.sample h2, .sample dt {
-  font-size: .875rem;
-  font-weight: 500;
-  line-height: 1.43;
-  letter-spacing: .1px;
-}
-.balance {
-  margin-top: .25rem;
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.29;
-}
-.sample .balance, .sample .income dd { color: #006380; }
-.sample .expense dd { color: #ba1a1a; }
-.totals {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: .71875rem 0 0;
-  padding-top: .71875rem;
-  border-top: 1px solid #bfc9c4;
-}
-.totals dd {
-  margin: .125rem 0 0;
-  font-size: 1.375rem;
-  font-weight: 400;
-  line-height: 1.27;
-}
-figcaption { padding-top: .6rem; color: var(--muted); font-size: .875rem; }
-.features { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-.features h2 { margin-bottom: 1.25rem; }
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.card { border: 1px solid var(--line); border-radius: .8rem; padding: 1.2rem; }
-.card h3 { font-size: 1.12rem; }
-.card p { color: var(--muted); margin-top: .55rem; }
-.note { padding: 1rem 1.2rem; border-radius: .75rem; background: var(--ice); }
-.features .note { margin-top: 1.3rem; }
-.page-heading { background: var(--ice); border-bottom: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4rem); }
-.page-heading h1 { font-size: clamp(1.8rem, 4.8vw, 3rem); letter-spacing: -.04em; }
-.page-heading p { color: var(--muted); margin-top: .65rem; }
-.document { max-width: 49rem; padding-block: 2rem 4rem; }
-.contents { padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: .75rem; }
-.document section { padding-block: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
-.document h2 { margin-bottom: .65rem; font-size: 1.3rem; }
-.document ul, .document ol { padding-left: 1.4rem; margin: .6rem 0; }
-.document li + li { margin-top: .35rem; }
-details { padding-block: .7rem; border-top: 1px solid var(--line); }
-summary { cursor: pointer; color: var(--accent); font-weight: 700; padding-block: .2rem; }
-details p { margin-top: .45rem; }
-footer { border-top: 1px solid var(--line); background: #f7fbff; }
-footer .brand { font-size: .95rem; }
-@media (max-width: 48rem) {
-  .hero-grid, .feature-grid { grid-template-columns: 1fr; }
-  .sample { max-width: 34rem; }
-}
-@media (max-width: 23rem) {
-  .wrap { width: calc(100% - 1.5rem); }
-  nav ul { column-gap: .65rem; }
-}
-@media print {
-  body > header, footer, .skip, .contents { display: none; }
-  .wrap { width: 100%; }
-  .document section { break-inside: avoid; }
-}
-</style>
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="site.css?v=20261204">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="かんたん家計簿">
+  <meta property="og:title" content="かんたん家計簿 | 無料・会員登録不要の家計簿アプリ">
+  <meta property="og:description" content="毎日の家計管理を、もっとかんたんに。無料・会員登録不要・端末内保存の家計簿アプリ。iPhone・Android向けに近日公開予定です。">
+  <meta property="og:url" content="https://kantan-apps.github.io/kakeibo/">
+  <meta property="og:image" content="https://kantan-apps.github.io/kakeibo/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="かんたん家計簿のアプリアイコンとアプリ名">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "かんたん家計簿",
+  "url": "https://kantan-apps.github.io/kakeibo/",
+  "inLanguage": "ja",
+  "description": "毎日の家計管理を、もっとかんたんに。無料・会員登録不要・端末内保存の家計簿アプリ。iPhone・Android向けに近日公開予定です。",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "かんたん家計簿",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "FinanceApplication",
+    "creativeWorkStatus": "近日公開予定",
+    "isAccessibleForFree": true,
+    "description": "毎日の家計管理を、もっとかんたんに。無料・会員登録不要・端末内保存の家計簿アプリ。iPhone・Android向けに近日公開予定です。",
+    "image": "https://kantan-apps.github.io/kakeibo/assets/app-icon.png"
+  }
+}</script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header><div class="wrap bar">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">家</span>かんたん家計簿</a>
-    <nav aria-label="メインメニュー"><ul><li><a href="index.html" aria-current="page">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
+  <header class="site-header"><div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/app-icon.png" width="36" height="36" alt="">かんたん家計簿</a>
+    <nav aria-label="メインメニュー"><ul class="site-nav"><li><a href="index.html" aria-current="page">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
   </div></header>
   <main id="main" tabindex="-1">
-
-    <section class="hero"><div class="wrap hero-grid">
+    <section class="hero" aria-labelledby="intro"><div class="wrap hero-grid">
       <div>
-        <p class="status">iPhone・Android向けに近日公開予定</p>
-        <h1>かんたん家計簿</h1>
-        <p class="lead">日々の収入と支出を記録し、カレンダーやグラフで見返せる家計簿です。会員登録なしで、すべての家計簿機能を無料で使えます。</p>
-        <a class="button" href="support.html">使い方を見る</a>
+        <p class="hero-name">かんたん家計簿</p>
+        <h1 id="intro">毎日の家計管理を、もっとかんたんに。</h1>
+        <p class="lead">日々の収入や支出を記録し、カレンダーとグラフで見返せる、iPhone・Android向けの家計簿アプリです。</p>
+        <ul class="traits"><li>無料</li><li>会員登録不要</li><li>端末内保存</li></ul>
       </div>
-      <figure>
-        <div class="sample">
-          <h2>月間収支</h2>
-          <p class="balance">+24,800円</p>
-          <dl class="totals">
-            <div class="expense"><dt>支出</dt><dd>195,200円</dd></div>
-            <div class="income"><dt>収入</dt><dd>220,000円</dd></div>
-          </dl>
-        </div>
-        <figcaption>表示例（サンプルデータ）</figcaption>
-      </figure>
+      <div class="hero-icon" aria-hidden="true"><img src="assets/app-icon.png" alt="" width="256" height="256" fetchpriority="high"></div>
     </div></section>
-    <section class="wrap features">
-      <h2>かんたん家計簿でできること</h2>
-      <div class="feature-grid">
-        <article class="card"><h3>記録して、見返す</h3><p>取引をカテゴリーに分けて記録し、日ごとの明細や月ごとの収支を確認できます。</p></article>
-        <article class="card"><h3>端末に保存する</h3><p>家計簿は端末に自動保存されます。パスコードで画面をロックでき、対応するiPhoneではFace IDで解除できます。</p></article>
-        <article class="card"><h3>必要なときにバックアップ</h3><p>iPhoneはiCloud Drive、AndroidはGoogle Driveに、手動でバックアップを保存・復元できます。</p></article>
+    <section class="wrap section" id="download" aria-labelledby="download-title">
+      <h2 class="section-title" id="download-title">ダウンロード</h2>
+      <ul class="store-grid">
+        <li><div class="store"><span class="icon" aria-hidden="true">▣</span><strong>App Store</strong><small>iPhone・近日公開予定</small></div>
+          <!-- 公開後は以下に正式URLを入力し、上の案内を置き換えてください。
+          <a class="store" href="APP_STORE_URL"><span class="icon" aria-hidden="true">▣</span><strong>App Store</strong><small>iPhone</small></a>
+          -->
+        </li>
+        <li><div class="store"><span class="icon" aria-hidden="true">▷</span><strong>Google Play</strong><small>Android・近日公開予定</small></div>
+          <!-- 公開後は以下に正式URLを入力し、上の案内を置き換えてください。
+          <a class="store" href="GOOGLE_PLAY_URL"><span class="icon" aria-hidden="true">▷</span><strong>Google Play</strong><small>Android</small></a>
+          -->
+        </li>
+      </ul>
+    </section>
+    <section class="band section" aria-labelledby="screens-title"><div class="wrap">
+      <h2 class="section-title" id="screens-title">アプリ画面</h2>
+      <p class="section-lead">iPhone版をサンプルデータで撮影しました。設定画面の購入可否は撮影環境での表示です。</p>
+      <p class="swipe-hint">横にスクロールして画面を確認できます。</p>
+      <div class="gallery" role="region" aria-label="アプリ画面の一覧" tabindex="0">
+        <figure><img class="phone-shot" src="assets/calendar.jpg" alt="カレンダーに日ごとのサンプル収入と支出が表示された画面" width="722" height="1570" loading="lazy" decoding="async"><figcaption><strong>カレンダー</strong>日ごとの収入・支出をひと目で。</figcaption></figure>
+        <figure><img class="phone-shot" src="assets/overview.jpg" alt="月間収支24,800円、支出195,200円、収入220,000円が表示された収支画面" width="722" height="1570" loading="lazy" decoding="async"><figcaption><strong>収支</strong>収入・支出と月間収支をまとめて確認。</figcaption></figure>
+        <figure><img class="phone-shot" src="assets/charts.jpg" alt="サンプル支出をカテゴリー別に示した円グラフ" width="722" height="1570" loading="lazy" decoding="async"><figcaption><strong>グラフ</strong>支出の内訳を円グラフで確認。</figcaption></figure>
+        <figure><img class="phone-shot" src="assets/entry.jpg" alt="日付と収入・支出の別、金額、カテゴリーを指定できる取引追加画面" width="722" height="1570" loading="lazy" decoding="async"><figcaption><strong>取引追加</strong>金額とカテゴリーを選んで記録。</figcaption></figure>
+        <figure><img class="phone-shot" src="assets/settings.jpg" alt="テーマカラー、アプリアイコン、文字サイズなどを選べる設定画面" width="722" height="1570" loading="lazy" decoding="async"><figcaption><strong>設定</strong>テーマカラーや文字サイズを選べます。</figcaption></figure>
       </div>
-      <p class="note">アプリ本体は無料です。Google AdMobのバナー広告を表示し、広告非表示は日本で300円の買い切りを予定しています。実際の価格はストアに表示されます。ホーム画面での表示名は「家計簿」です。</p>
-      <div class="note" id="store-links">
-        <h3>配信先</h3>
-        <p>App Store・Google Playで近日公開予定です。</p>
-        <!-- 配信開始後、各ストアの公式掲載URLを入れて下記リンクを表示する。 -->
-        <!-- <p><a href="APP_STORE_URL">App Store</a> · <a href="GOOGLE_PLAY_URL">Google Play</a></p> -->
-        <p>お問い合わせは <a href="mailto:kantan.apps.support@gmail.com">kantan.apps.support@gmail.com</a> まで。</p>
+    </div></section>
+    <section class="wrap section" aria-labelledby="features-title">
+      <h2 class="section-title" id="features-title">主な機能</h2>
+      <div class="features">
+        <article class="feature"><span class="icon" aria-hidden="true">▦</span><div><h3>カレンダー管理</h3><p>記録のある日と、その日の取引をカレンダーで確認できます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">±</span><div><h3>収入・支出の記録</h3><p>日付、金額、カテゴリー、メモを入力し、あとから編集できます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">≡</span><div><h3>カテゴリー管理</h3><p>収入・支出のカテゴリーを追加、名前変更、並べ替えできます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">¥</span><div><h3>月間収支</h3><p>月ごとの収入・支出と差額を確認できます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">◔</span><div><h3>円グラフ・年間グラフ</h3><p>カテゴリーごとの内訳や、1年を通した収支をグラフで見返せます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">⊞</span><div><h3>変動費・固定費の管理</h3><p>支出カテゴリーを変動費・固定費などに分けて表示できます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">▣</span><div><h3>パスコードロック</h3><p>パスコードで家計簿の画面をロックできます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">⊙</span><div><h3>Face ID</h3><p>Face IDに対応したiPhoneで、パスコードロックを解除できます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">⇅</span><div><h3>バックアップ・復元</h3><p>JSONを手動で保存・復元できます。iPhoneはiCloud Drive、AndroidはGoogle Driveを選べます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">◐</span><div><h3>テーマカラー変更</h3><p>アプリのテーマカラーを選べます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">◇</span><div><h3>アプリアイコン変更</h3><p>対応するiPhoneで、ホーム画面のアイコンを変更できます。</p></div></article>
+        <article class="feature"><span class="icon" aria-hidden="true">Aa</span><div><h3>文字サイズ変更</h3><p>小・標準・大から、読みやすい文字サイズを選べます。</p></div></article>
       </div>
     </section>
-
+    <section class="band section" aria-labelledby="pricing-title"><div class="wrap">
+      <h2 class="section-title" id="pricing-title">無料利用と広告非表示</h2>
+      <dl class="price-grid">
+        <div class="price"><dt>アプリ本体</dt><dd>無料</dd></div>
+        <div class="price"><dt>家計簿機能</dt><dd>無料</dd></div>
+        <div class="price"><dt>広告非表示</dt><dd>300円 <small>買い切り予定</small></dd></div>
+      </dl>
+      <p class="price-note">Google AdMobのバナー広告を表示します。広告非表示の価格は日本向けの予定価格です。実際の販売価格はストアの購入画面に表示されます。</p>
+    </div></section>
+    <section class="wrap section" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">よくある質問</h2>
+      <div class="faq-list"><details><summary>会員登録は必要ですか？</summary><p>会員登録なしで使えます。家計簿データは端末に自動保存されます。</p></details>
+<details><summary>機種変更で家計簿を引き継げますか？</summary><p>旧端末でJSONを保存し、新端末でそのファイルを復元します。<a href="support.html#backup">機種変更とバックアップの手順</a>をご覧ください。</p></details>
+<details><summary>広告非表示を購入し直す必要はありますか？</summary><p>同じストアアカウントで「購入を復元する」を選ぶと、購入状態を確認できます。<a href="support.html#purchases">購入と復元の手順</a>をご覧ください。</p></details></div>
+    </section>
+    <section class="wrap section" id="contact" aria-labelledby="contact-title"><div class="contact-box">
+      <h2 class="section-title" id="contact-title">お問い合わせ</h2>
+      <p>使い方やご不明点は、Kantan Appsのサポート窓口にご連絡ください。</p>
+      <a class="email" href="mailto:kantan.apps.support@gmail.com">kantan.apps.support@gmail.com</a>
+    </div></section>
   </main>
-  <footer><div class="wrap bar">
-    <a class="brand" href="index.html">かんたん家計簿</a>
-    <span>運営ブランド：Kantan Apps</span>
-    <nav aria-label="フッターメニュー"><ul><li><a href="index.html" aria-current="page">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
+  <footer class="site-footer"><div class="wrap bar">
+    <div class="footer-brand"><a class="brand" href="index.html">かんたん家計簿</a><span>運営ブランド：Kantan Apps</span></div>
+    <nav aria-label="フッターメニュー"><ul class="site-nav"><li><a href="index.html" aria-current="page">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="terms.html">利用規約</a></li><li><a href="support.html#contact">お問い合わせ</a></li></ul></nav>
   </div></footer>
 </body>
 </html>

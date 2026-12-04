@@ -3,120 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="かんたん家計簿と公式サイトでのデータの取り扱いをご案内します。">
-  <link rel="canonical" href="https://kantan-apps.github.io/kakeibo/privacy.html">
   <title>プライバシーポリシー | かんたん家計簿</title>
-  <style>
-:root {
-  color-scheme: light;
-  --ink: #102943; --muted: #405971; --accent: #174f91;
-  --line: #d4e3f2; --ice: #edf6ff; --paper: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  color: var(--ink); background: var(--paper); line-height: 1.8;
-}
-* { box-sizing: border-box; }
-body { margin: 0; overflow-wrap: anywhere; }
-a { color: var(--accent); text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: .15em; }
-:focus-visible { outline: 3px solid #2769bc; outline-offset: 4px; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.45; }
-p + p { margin-top: .85rem; }
-.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-.skip { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .5rem 1rem; background: white; transform: translateY(-180%); }
-.skip:focus { transform: none; }
-header { border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; gap: .2rem 1.25rem; justify-content: space-between; flex-wrap: wrap; padding-block: .7rem; }
-.brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; color: var(--ink); text-decoration: none; min-height: 44px; }
-.mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .65rem; background: #245b99; color: white; font-size: .875rem; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding: 0; margin: 0; list-style: none; }
-nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; color: var(--ink); text-decoration: none; }
-nav a:hover, nav [aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
-.hero { background: linear-gradient(115deg, #f7fbff, #e7f3ff); border-bottom: 1px solid var(--line); }
-.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.8rem, 8vw, 6.75rem); }
-.status { color: var(--accent); font-size: .9rem; font-weight: 700; margin-bottom: .65rem; }
-.hero h1 { font-size: clamp(2rem, 5.4vw, 4.4rem); letter-spacing: -.045em; }
-.lead { margin-top: 1rem; max-width: 31rem; color: var(--muted); }
-.button { display: inline-flex; align-items: center; margin-top: 1.3rem; padding: .65rem 1.15rem; border-radius: .6rem; background: #204f87; color: white; font-weight: 700; text-decoration: none; }
-.button:hover { background: #123d6e; }
-figure { margin: 0; }
-.sample { padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: 0 16px 40px #15416e13; }
-.sample h2 { font-size: 1.15rem; }
-.balance { font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 750; color: #184c83; font-variant-numeric: tabular-nums; margin-top: .3rem; }
-.totals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1rem; margin: .8rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); }
-.totals dt { font-size: .875rem; color: var(--muted); }
-.totals dd { margin: 0; font-weight: 700; }
-figcaption { padding-top: .6rem; color: var(--muted); font-size: .875rem; }
-.features { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-.features h2 { margin-bottom: 1.25rem; }
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.card { border: 1px solid var(--line); border-radius: .8rem; padding: 1.2rem; }
-.card h3 { font-size: 1.12rem; }
-.card p { color: var(--muted); margin-top: .55rem; }
-.note { padding: 1rem 1.2rem; border-radius: .75rem; background: var(--ice); }
-.features .note { margin-top: 1.3rem; }
-.page-heading { background: var(--ice); border-bottom: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4rem); }
-.page-heading h1 { font-size: clamp(1.8rem, 4.8vw, 3rem); letter-spacing: -.04em; }
-.page-heading p { color: var(--muted); margin-top: .65rem; }
-.document { max-width: 49rem; padding-block: 2rem 4rem; }
-.contents { border: 1px solid var(--line); border-radius: .75rem; }
-.document .contents ol { margin: 0; padding: 0; list-style: none; }
-.document .contents li + li { margin-top: 0; border-top: 1px solid var(--line); }
-.contents a {
-  display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr) 1rem;
-  align-items: center;
-  gap: .65rem;
-  min-height: 3.25rem;
-  padding: .65rem clamp(.75rem, 3vw, 1.1rem);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.contents li:first-child a { border-radius: .7rem .7rem 0 0; }
-.contents li:last-child a { border-radius: 0 0 .7rem .7rem; }
-.contents a:hover, .contents a:focus-visible { background: var(--ice); }
-.contents a:focus-visible { outline-offset: -3px; }
-.contents-number { color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
-.contents-arrow {
-  width: .48rem;
-  height: .48rem;
-  border-top: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-  justify-self: center;
-  transform: rotate(45deg);
-}
-.document section { padding-block: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
-.document h2 { margin-bottom: .65rem; font-size: 1.3rem; }
-.document ul, .document ol { padding-left: 1.4rem; margin: .6rem 0; }
-.document li + li { margin-top: .35rem; }
-details { padding-block: .7rem; border-top: 1px solid var(--line); }
-summary { cursor: pointer; color: var(--accent); font-weight: 700; padding-block: .2rem; }
-details p { margin-top: .45rem; }
-footer { border-top: 1px solid var(--line); background: #f7fbff; }
-footer .brand { font-size: .95rem; }
-@media (max-width: 48rem) {
-  .hero-grid, .feature-grid { grid-template-columns: 1fr; }
-  .sample { max-width: 34rem; }
-}
-@media (max-width: 23rem) {
-  .wrap { width: calc(100% - 1.5rem); }
-  nav ul { column-gap: .65rem; }
-}
-@media print {
-  body > header, footer, .skip, .contents { display: none; }
-  .wrap { width: 100%; }
-  .document section { break-inside: avoid; }
-}
-</style>
+  <meta name="description" content="かんたん家計簿と公式サイトのデータ保存、広告、購入、バックアップと削除についてご案内します。">
+  <link rel="canonical" href="https://kantan-apps.github.io/kakeibo/privacy.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="site.css?v=20261204">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="かんたん家計簿">
+  <meta property="og:title" content="プライバシーポリシー | かんたん家計簿">
+  <meta property="og:description" content="かんたん家計簿と公式サイトのデータ保存、広告、購入、バックアップと削除についてご案内します。">
+  <meta property="og:url" content="https://kantan-apps.github.io/kakeibo/privacy.html">
+  <meta property="og:image" content="https://kantan-apps.github.io/kakeibo/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="かんたん家計簿のアプリアイコンとアプリ名">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header><div class="wrap bar">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">家</span>かんたん家計簿</a>
-    <nav aria-label="メインメニュー"><ul><li><a href="index.html">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html" aria-current="page">プライバシーポリシー</a></li></ul></nav>
+  <header class="site-header"><div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/app-icon.png" width="36" height="36" alt="">かんたん家計簿</a>
+    <nav aria-label="メインメニュー"><ul class="site-nav"><li><a href="index.html">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html" aria-current="page">プライバシーポリシー</a></li></ul></nav>
   </div></header>
   <main id="main" tabindex="-1">
-
     <div class="page-heading"><div class="wrap">
       <h1>プライバシーポリシー</h1>
       <p>かんたん家計簿と公式サイトでのデータの取り扱いをご案内します。</p>
@@ -124,7 +35,7 @@ footer .brand { font-size: .95rem; }
     </div></div>
     <div class="wrap document">
       <nav class="contents" aria-label="このページの目次">
-        <ol role="list">
+        <ol class="toc-list" role="list">
           <li><a href="#local-data"><span class="contents-number" aria-hidden="true">01</span><span>アプリに入力する情報</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
           <li><a href="#ads"><span class="contents-number" aria-hidden="true">02</span><span>広告と広告関連データ</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
           <li><a href="#backup"><span class="contents-number" aria-hidden="true">03</span><span>バックアップとクラウドサービス</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
@@ -141,12 +52,13 @@ footer .brand { font-size: .95rem; }
       <p>パスコードは、照合に使うハッシュとソルトを端末内に保存します。対応するiPhoneでFace IDによる解除を有効にすると、アプリはOSから認証結果を受け取ります。アプリは顔画像や生体認証データを取得・保存しません。</p>
       </section>
       <section id="ads"><h2>広告と広告関連データ</h2>
-      <p>バナー広告と広告のプライバシー設定には、Google AdMob（Google Mobile Ads SDK）とGoogleの同意管理機能を利用します。広告機能の利用時、GoogleのSDKは、IPアドレス、利用可能な広告識別子やその他の端末識別子、広告の表示・操作情報、クラッシュや性能などの診断情報を取得し、Googleに送信する場合があります。Googleはこれらを広告配信、効果測定、不正防止、品質改善などに使用します。取り扱いはOS、端末設定、地域、同意の状態などによって異なります。</p>
-      <p>必要に応じてGoogleの同意画面を表示します。アプリ内の「広告のプライバシー設定」が表示される場合は、そこから設定を見直せます。</p>
+      <p>バナー広告と広告のプライバシー設定には、Google AdMob（Google Mobile Ads SDK）とGoogleの同意管理機能を利用します。広告機能の利用時、GoogleのSDKは、IPアドレス、IPアドレスから推定されるおおよその位置、利用可能な広告識別子やその他の端末識別子、表示した広告に関する情報、アプリや広告の操作情報、クラッシュや性能などの診断情報を取得し、Googleに送信する場合があります。Googleはこれらを広告配信、効果測定、不正防止、品質改善などに使用します。取り扱いはOS、端末設定、地域、同意の状態などによって異なります。</p>
+      <p>Googleの同意管理機能は、同意画面の表示の要否を確認し、利用者が選択した設定を処理します。必要に応じてGoogleの同意画面を表示します。アプリ内の「広告のプライバシー設定」が表示される場合は、そこから設定を見直せます。</p>
       </section>
       <section id="backup"><h2>バックアップとクラウドサービス</h2>
       <p>利用者がバックアップを書き出すと、取引、カテゴリー、予算、表示設定などを含むJSONファイルを、OSのファイル選択画面で指定した場所に保存します。iCloud DriveやGoogle Driveなどを選ぶと、選択したサービスがファイルを保管し、そのサービスのポリシーが適用されます。アプリに家計簿を端末間で自動同期する機能はありません。iPhoneでは、端末のiCloudバックアップ設定により、OSのバックアップにアプリデータが含まれる場合があります。</p>
       <p>Android版では、OS標準のクラウド自動バックアップを無効にしています。Android 12以降で使われる端末間移行ルールでも、家計簿やパスコードの照合用データを保存するアプリ内の領域を対象外に設定しています。機種変更時は、アプリで書き出したJSONファイルをご利用ください。</p>
+      <p>OSのファイル選択機能による処理のため、iPhoneでは書き出し先を確定する前にアプリ内に作業用のコピーが作成され、操作を取り消しても残る場合があります。Androidでは、復元時に読み込んだファイルのコピーがアプリのキャッシュに残る場合があります。</p>
       <p>アプリのパスコードロックは、書き出したファイルには適用されません。パスコードの照合用データ、Face IDの設定、広告非表示の購入状態は、このJSONに含まれません。iOS版で「旧iCloud同期の記録を復元」を選んだ場合は、同じApple Accountの旧CloudKit記録を読み込みます。</p>
       </section>
       <section id="purchases"><h2>購入情報</h2>
@@ -176,11 +88,11 @@ footer .brand { font-size: .95rem; }
       <p>メールでお問い合わせいただいた場合、送信元のメールアドレス、本文など、提供された情報を問い合わせへの対応と必要な記録の保管に使用します。窓口のメールはGmailで受信し、保管の必要がなくなった情報は適切に削除します。</p>
       </section>
     </div>
+
   </main>
-  <footer><div class="wrap bar">
-    <a class="brand" href="index.html">かんたん家計簿</a>
-    <span>運営ブランド：Kantan Apps</span>
-    <nav aria-label="フッターメニュー"><ul><li><a href="index.html">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html" aria-current="page">プライバシーポリシー</a></li></ul></nav>
+  <footer class="site-footer"><div class="wrap bar">
+    <div class="footer-brand"><a class="brand" href="index.html">かんたん家計簿</a><span>運営ブランド：Kantan Apps</span></div>
+    <nav aria-label="フッターメニュー"><ul class="site-nav"><li><a href="index.html">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html" aria-current="page">プライバシーポリシー</a></li><li><a href="terms.html">利用規約</a></li><li><a href="support.html#contact">お問い合わせ</a></li></ul></nav>
   </div></footer>
 </body>
 </html>

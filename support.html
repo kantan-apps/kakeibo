@@ -3,169 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="近日公開予定の「かんたん家計簿」の使い方をご案内します。">
-  <link rel="canonical" href="https://kantan-apps.github.io/kakeibo/support.html">
   <title>サポート | かんたん家計簿</title>
-  <style>
-:root {
-  color-scheme: light;
-  --ink: #102943; --muted: #405971; --accent: #174f91;
-  --line: #d4e3f2; --ice: #edf6ff; --paper: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  color: var(--ink); background: var(--paper); line-height: 1.8;
-}
-* { box-sizing: border-box; }
-body { margin: 0; overflow-wrap: anywhere; }
-a { color: var(--accent); text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: .15em; }
-:focus-visible { outline: 3px solid #2769bc; outline-offset: 4px; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.45; }
-p + p { margin-top: .85rem; }
-.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-.skip { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .5rem 1rem; background: white; transform: translateY(-180%); }
-.skip:focus { transform: none; }
-header { border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; gap: .2rem 1.25rem; justify-content: space-between; flex-wrap: wrap; padding-block: .7rem; }
-.brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; color: var(--ink); text-decoration: none; min-height: 44px; }
-.mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .65rem; background: #245b99; color: white; font-size: .875rem; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding: 0; margin: 0; list-style: none; }
-nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; color: var(--ink); text-decoration: none; }
-nav a:hover, nav [aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
-.hero { background: linear-gradient(115deg, #f7fbff, #e7f3ff); border-bottom: 1px solid var(--line); }
-.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.8rem, 8vw, 6.75rem); }
-.status { color: var(--accent); font-size: .9rem; font-weight: 700; margin-bottom: .65rem; }
-.hero h1 { font-size: clamp(2rem, 5.4vw, 4.4rem); letter-spacing: -.045em; }
-.lead { margin-top: 1rem; max-width: 31rem; color: var(--muted); }
-.button { display: inline-flex; align-items: center; margin-top: 1.3rem; padding: .65rem 1.15rem; border-radius: .6rem; background: #204f87; color: white; font-weight: 700; text-decoration: none; }
-.button:hover { background: #123d6e; }
-figure { margin: 0; }
-.sample { padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: 0 16px 40px #15416e13; }
-.sample h2 { font-size: 1.15rem; }
-.balance { font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 750; color: #184c83; font-variant-numeric: tabular-nums; margin-top: .3rem; }
-.totals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1rem; margin: .8rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); }
-.totals dt { font-size: .875rem; color: var(--muted); }
-.totals dd { margin: 0; font-weight: 700; }
-figcaption { padding-top: .6rem; color: var(--muted); font-size: .875rem; }
-.features { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-.features h2 { margin-bottom: 1.25rem; }
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.card { border: 1px solid var(--line); border-radius: .8rem; padding: 1.2rem; }
-.card h3 { font-size: 1.12rem; }
-.card p { color: var(--muted); margin-top: .55rem; }
-.note { padding: 1rem 1.2rem; border-radius: .75rem; background: var(--ice); }
-.features .note { margin-top: 1.3rem; }
-.page-heading { background: var(--ice); border-bottom: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4rem); }
-.page-heading h1 { font-size: clamp(1.8rem, 4.8vw, 3rem); letter-spacing: -.04em; }
-.page-heading p { color: var(--muted); margin-top: .65rem; }
-.document { max-width: 49rem; padding-block: 2rem 4rem; }
-.contents { border: 1px solid var(--line); border-radius: .75rem; }
-.document .contents ol { margin: 0; padding: 0; list-style: none; }
-.document .contents li + li { margin-top: 0; border-top: 1px solid var(--line); }
-.contents a {
-  display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr) 1rem;
-  align-items: center;
-  gap: .65rem;
-  min-height: 3.25rem;
-  padding: .65rem clamp(.75rem, 3vw, 1.1rem);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.contents li:first-child a { border-radius: .7rem .7rem 0 0; }
-.contents li:last-child a { border-radius: 0 0 .7rem .7rem; }
-.contents a:hover, .contents a:focus-visible { background: var(--ice); }
-.contents a:focus-visible { outline-offset: -3px; }
-.contents-number { color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
-.contents-arrow {
-  width: .48rem;
-  height: .48rem;
-  border-top: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-  justify-self: center;
-  transform: rotate(45deg);
-}
-.document section { padding-block: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
-.document h2 { margin-bottom: .65rem; font-size: 1.3rem; }
-.document ul, .document ol { padding-left: 1.4rem; margin: .6rem 0; }
-.document li + li { margin-top: .35rem; }
-details { padding-block: .7rem; border-top: 1px solid var(--line); }
-summary { cursor: pointer; color: var(--accent); font-weight: 700; padding-block: .2rem; }
-details p { margin-top: .45rem; }
-footer { border-top: 1px solid var(--line); background: #f7fbff; }
-footer .brand { font-size: .95rem; }
-@media (max-width: 48rem) {
-  .hero-grid, .feature-grid { grid-template-columns: 1fr; }
-  .sample { max-width: 34rem; }
-}
-@media (max-width: 23rem) {
-  .wrap { width: calc(100% - 1.5rem); }
-  nav ul { column-gap: .65rem; }
-}
-@media print {
-  body > header, footer, .skip, .contents { display: none; }
-  .wrap { width: 100%; }
-  .document section { break-inside: avoid; }
-}
-</style>
+  <meta name="description" content="取引の登録や編集、機種変更とJSONバックアップ、購入の復元についてご案内します。">
+  <link rel="canonical" href="https://kantan-apps.github.io/kakeibo/support.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="site.css?v=20261204">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="かんたん家計簿">
+  <meta property="og:title" content="サポート | かんたん家計簿">
+  <meta property="og:description" content="取引の登録や編集、機種変更とJSONバックアップ、購入の復元についてご案内します。">
+  <meta property="og:url" content="https://kantan-apps.github.io/kakeibo/support.html">
+  <meta property="og:image" content="https://kantan-apps.github.io/kakeibo/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="かんたん家計簿のアプリアイコンとアプリ名">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header><div class="wrap bar">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">家</span>かんたん家計簿</a>
-    <nav aria-label="メインメニュー"><ul><li><a href="index.html">ホーム</a></li><li><a href="support.html" aria-current="page">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
+  <header class="site-header"><div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/app-icon.png" width="36" height="36" alt="">かんたん家計簿</a>
+    <nav aria-label="メインメニュー"><ul class="site-nav"><li><a href="index.html">ホーム</a></li><li><a href="support.html" aria-current="page">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
   </div></header>
   <main id="main" tabindex="-1">
-
-    <div class="page-heading"><div class="wrap"><h1>サポート</h1><p>近日公開予定の「かんたん家計簿」の使い方をご案内します。</p></div></div>
+    <div class="page-heading"><div class="wrap"><h1>サポート</h1><p>取引の登録から機種変更まで、基本の手順をご案内します。</p></div></div>
     <div class="wrap document">
-      <nav class="contents" aria-label="このページの目次">
-        <ol role="list">
-          <li><a href="#getting-started"><span class="contents-number" aria-hidden="true">01</span><span>基本的な使い方</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#backup"><span class="contents-number" aria-hidden="true">02</span><span>機種変更・バックアップと復元</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#purchases"><span class="contents-number" aria-hidden="true">03</span><span>広告非表示・購入の復元</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#faq"><span class="contents-number" aria-hidden="true">04</span><span>よくある質問</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#contact"><span class="contents-number" aria-hidden="true">05</span><span>お問い合わせ</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
-        </ol>
-      </nav>
-      <section id="getting-started"><h2>基本的な使い方</h2>
-      <ol>
-        <li>「カレンダー」または「収支」で「取引を追加」をタップします。</li>
-        <li>支出・収入の別、日付、金額、カテゴリーを入力します。必要に応じてメモを追加し、「保存」をタップします。</li>
-        <li>記録済みの取引をタップすると編集・削除できます。日付ごとの明細は「カレンダー」、月間の集計は「収支」や「グラフ」で確認できます。</li>
-      </ol>
-    </section>
-<section id="backup"><h2>機種変更・バックアップと復元</h2>
-      <ol>
-        <li>旧端末で「設定」→「データ管理」→「バックアップを保存」を開きます。</li>
-        <li>ファイル選択画面で、iPhoneはiCloud Drive、AndroidはGoogle Driveなど、移行先から開ける場所にJSONファイルを保存します。AndroidでGoogle Driveが保存先に表示されない場合は、端末に書き出してからDriveアプリでアップロードできます。</li>
-        <li>新端末の「設定」→「データ管理」→「バックアップから復元」で、保存したJSONを選びます。異なるOSへ移行する場合も、新端末から同じJSONを開けるようにしてください。</li>
-        <li>確認画面で読み込む取引件数を確認し、「実行」をタップします。</li>
-      </ol>
-      <p class="note">復元すると、新端末にある家計簿の記録と対象の設定が置き換わります。残したい記録がある場合は先に別のバックアップを保存してください。</p>
-    </section>
-<section id="purchases"><h2>広告非表示・購入の復元</h2>
-      <p>「設定」→「広告を非表示にする」をタップすると、ストアの購入画面が開きます。日本向けの予定価格は300円の買い切りです。支払い前に、ストアに表示される実際の金額をご確認ください。購入が確認されると設定に「購入済み」と表示され、バナー広告が非表示になります。</p>
-      <p>再インストールや機種変更のあとは、購入時と同じストアアカウントで「設定」→「購入を復元する」をタップします。購入履歴はAppleとGoogleのそれぞれのストアで管理されます。</p>
-    </section>
-<section id="faq"><h2>よくある質問</h2>
-      <details><summary>無料で使えますか？</summary><p>アプリ本体、収支の記録・集計、バックアップ・復元などの家計簿機能は無料です。会員登録は不要です。</p></details>
-      <details><summary>バックアップを読み込めません。</summary><p>家計簿から書き出したJSONを選んでいるか、クラウド上のファイルが開けるかを確認してください。破損したファイルは読み込めず、既存の記録は保持されます。</p></details>
-      <details><summary>旧iPhoneのCloudKitの記録は復元できますか？</summary><p>対応するiPhone版で「旧iCloud同期の記録を復元」が表示される場合は、旧端末と同じApple AccountでiCloudにサインインしてから復元してください。</p></details>
-      <details><summary>パスコードやFace IDは使えますか？</summary><p>「設定」の「パスコードロック」で設定できます。Face ID対応のiPhoneでは「Face IDで解除」を有効にできます。機種変更後は新端末で設定してください。</p></details>
-      <details><summary>設定画面に「購入不可」と表示されています。</summary><p>利用できるストア商品情報を取得できない状態です。ネットワーク接続とストアのサインイン状況を確認し、設定画面を開き直してください。配信準備中は購入できない場合があります。</p></details>
-    </section>
-<section id="contact"><h2>お問い合わせ</h2>
-      <p>Kantan Apps サポート窓口は <a href="mailto:kantan.apps.support@gmail.com">kantan.apps.support@gmail.com</a> です。</p>
-      <p>データの取り扱いや削除方法は<a href="privacy.html">プライバシーポリシー</a>をご確認ください。</p>
-    </section>
+      <nav class="contents" aria-label="このページの目次"><ol class="toc-list" role="list">
+        <li><a href="#getting-started"><span class="contents-number" aria-hidden="true">01</span><span>基本的な使い方</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+        <li><a href="#backup"><span class="contents-number" aria-hidden="true">02</span><span>機種変更・バックアップと復元</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+        <li><a href="#purchases"><span class="contents-number" aria-hidden="true">03</span><span>広告非表示・購入の復元</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+        <li><a href="#faq"><span class="contents-number" aria-hidden="true">04</span><span>よくある質問</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+        <li><a href="#contact"><span class="contents-number" aria-hidden="true">05</span><span>お問い合わせ</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+      </ol></nav>
+      <section id="getting-started">
+        <h2>基本的な使い方</h2>
+        <div class="support-steps">
+          <div><ol>
+            <li>「カレンダー」または「収支」から「取引を追加」をタップします。</li>
+            <li>「支出」「収入」のいずれかを選び、日付・金額・カテゴリーを入力します。必要ならメモも入力し、「保存」をタップします。</li>
+            <li>訂正したいときは、一覧で取引をタップして編集・削除します。</li>
+          </ol><p>日ごとの記録は「カレンダー」、月間の合計は「収支」、内訳や年間の変化は「グラフ」から確認できます。</p></div>
+          <figure><img class="phone-shot" src="assets/entry.jpg" alt="日付と収入・支出の別、金額、カテゴリーを指定できる取引追加画面" width="722" height="1570" loading="lazy" decoding="async"><figcaption>iPhone版の取引追加画面</figcaption></figure>
+        </div>
+      </section>
+      <section id="backup">
+        <h2>機種変更・バックアップと復元</h2>
+        <h3>旧端末で保存する</h3>
+        <ol><li>「設定」から「データ管理」を開き、「バックアップを保存」を選びます。</li>
+        <li>iCloud DriveやGoogle Driveなど、新しい端末から開ける場所にJSONを保存します。</li></ol>
+        <h3>新端末で復元する</h3>
+        <ol><li>「設定」から「データ管理」を開き、「バックアップから復元」を選びます。</li>
+        <li>旧端末で保存したJSONを選び、確認画面の取引件数を見て「実行」をタップします。</li></ol>
+        <p class="note">復元すると、新端末の家計簿の記録と対象の設定が置き換わります。残したい記録がある場合は、先に新端末の記録も別のファイルにバックアップしてください。</p>
+      </section>
+      <section id="purchases">
+        <h2>広告非表示・購入の復元</h2>
+        <p>購入は「設定」の「広告を非表示にする」から進みます。日本向けの予定価格は300円の買い切りです。実際の価格はストアの購入画面でご確認ください。</p>
+        <p>再インストールや機種変更のあとは、購入時と同じストアアカウントで「設定」の「購入を復元する」をタップします。購入履歴はAppleとGoogleのそれぞれのストアで管理されます。</p>
+      </section>
+      <section id="faq"><h2>よくある質問</h2><details><summary>無料で使えますか？</summary><p>アプリ本体、収支の記録・集計、バックアップ・復元などの家計簿機能は無料です。会員登録は不要です。</p></details>
+<details><summary>バックアップを読み込めません。</summary><p>アプリから書き出したJSONか、そのファイルを端末で開けるかをご確認ください。破損したファイルから復元できない場合でも、現在の記録は保持されます。</p></details>
+<details><summary>Androidの保存先にGoogle Driveが表示されません。</summary><p>端末内にJSONを書き出し、Google Driveアプリでそのファイルをアップロードできます。</p></details>
+<details><summary>旧iPhoneのCloudKitの記録は復元できますか？</summary><p>「旧iCloud同期の記録を復元」が表示される場合は、旧端末と同じApple AccountでiCloudにサインインしてから復元してください。</p></details>
+<details><summary>パスコードやFace IDは使えますか？</summary><p>「設定」の「パスコードロック」から設定できます。Face ID対応のiPhoneでは「Face IDで解除」も設定できます。機種変更後は新端末で設定してください。</p></details>
+<details><summary>「購入不可」と表示されます。</summary><p>ストアの商品情報を取得できない状態です。配信開始後は、ネットワーク接続とストアのサインインを確認してから設定画面を開き直してください。</p></details></section>
+      <section id="contact">
+        <h2>お問い合わせ</h2>
+        <p>Kantan Appsのサポート窓口です。</p>
+        <a class="email" href="mailto:kantan.apps.support@gmail.com">kantan.apps.support@gmail.com</a>
+        <p>データの取り扱いは<a href="privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+      </section>
     </div>
-
   </main>
-  <footer><div class="wrap bar">
-    <a class="brand" href="index.html">かんたん家計簿</a>
-    <span>運営ブランド：Kantan Apps</span>
-    <nav aria-label="フッターメニュー"><ul><li><a href="index.html">ホーム</a></li><li><a href="support.html" aria-current="page">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
+  <footer class="site-footer"><div class="wrap bar">
+    <div class="footer-brand"><a class="brand" href="index.html">かんたん家計簿</a><span>運営ブランド：Kantan Apps</span></div>
+    <nav aria-label="フッターメニュー"><ul class="site-nav"><li><a href="index.html">ホーム</a></li><li><a href="support.html" aria-current="page">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="terms.html">利用規約</a></li><li><a href="support.html#contact">お問い合わせ</a></li></ul></nav>
   </div></footer>
 </body>
 </html>

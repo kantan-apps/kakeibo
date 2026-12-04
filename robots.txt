@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kantan-apps.github.io/kakeibo/sitemap.xml
