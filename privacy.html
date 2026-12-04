@@ -59,7 +59,32 @@ figcaption { padding-top: .6rem; color: var(--muted); font-size: .875rem; }
 .page-heading h1 { font-size: clamp(1.8rem, 4.8vw, 3rem); letter-spacing: -.04em; }
 .page-heading p { color: var(--muted); margin-top: .65rem; }
 .document { max-width: 49rem; padding-block: 2rem 4rem; }
-.contents { padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: .75rem; }
+.contents { border: 1px solid var(--line); border-radius: .75rem; }
+.document .contents ol { margin: 0; padding: 0; list-style: none; }
+.document .contents li + li { margin-top: 0; border-top: 1px solid var(--line); }
+.contents a {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: .65rem;
+  min-height: 3.25rem;
+  padding: .65rem clamp(.75rem, 3vw, 1.1rem);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.contents li:first-child a { border-radius: .7rem .7rem 0 0; }
+.contents li:last-child a { border-radius: 0 0 .7rem .7rem; }
+.contents a:hover, .contents a:focus-visible { background: var(--ice); }
+.contents a:focus-visible { outline-offset: -3px; }
+.contents-number { color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
+.contents-arrow {
+  width: .48rem;
+  height: .48rem;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  justify-self: center;
+  transform: rotate(45deg);
+}
 .document section { padding-block: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .document h2 { margin-bottom: .65rem; font-size: 1.3rem; }
 .document ul, .document ol { padding-left: 1.4rem; margin: .6rem 0; }
@@ -98,7 +123,19 @@ footer .brand { font-size: .95rem; }
       <p>制定日：<time datetime="2026-12-04">2026年12月4日</time><br>適用開始日：アプリ公開日</p>
     </div></div>
     <div class="wrap document">
-      <nav class="contents" aria-label="このページの目次"><ul><li><a href="#local-data">アプリに入力する情報</a></li><li><a href="#ads">広告と広告関連データ</a></li><li><a href="#backup">バックアップとクラウドサービス</a></li><li><a href="#purchases">購入情報</a></li><li><a href="#services">第三者サービスへの送信と取り扱い</a></li><li><a href="#deletion">データの削除</a></li><li><a href="#website">公式サイト</a></li><li><a href="#changes">プライバシーポリシーの変更</a></li><li><a href="#contact">お問い合わせ</a></li></ul></nav>
+      <nav class="contents" aria-label="このページの目次">
+        <ol role="list">
+          <li><a href="#local-data"><span class="contents-number" aria-hidden="true">01</span><span>アプリに入力する情報</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#ads"><span class="contents-number" aria-hidden="true">02</span><span>広告と広告関連データ</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#backup"><span class="contents-number" aria-hidden="true">03</span><span>バックアップとクラウドサービス</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#purchases"><span class="contents-number" aria-hidden="true">04</span><span>購入情報</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#services"><span class="contents-number" aria-hidden="true">05</span><span>第三者サービスへの送信と取り扱い</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#deletion"><span class="contents-number" aria-hidden="true">06</span><span>データの削除</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#website"><span class="contents-number" aria-hidden="true">07</span><span>公式サイト</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#changes"><span class="contents-number" aria-hidden="true">08</span><span>プライバシーポリシーの変更</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#contact"><span class="contents-number" aria-hidden="true">09</span><span>お問い合わせ</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+        </ol>
+      </nav>
       <section id="local-data"><h2>アプリに入力する情報</h2>
       <p>「かんたん家計簿」は、収入・支出の金額と日付、カテゴリー、メモ、予算、表示設定を端末内に保存し、記録、集計、表示、バックアップ・復元に使用します。アプリの会員登録はありません。メモなどには、利用者が入力した内容により個人情報が含まれることがあります。家計簿データを運営者のサーバーに送る仕組みはなく、広告リクエストにも取引内容を含めません。</p>
       <p>パスコードは、照合に使うハッシュとソルトを端末内に保存します。対応するiPhoneでFace IDによる解除を有効にすると、アプリはOSから認証結果を受け取ります。アプリは顔画像や生体認証データを取得・保存しません。</p>

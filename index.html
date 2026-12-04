@@ -40,12 +40,42 @@ nav a:hover, nav [aria-current] { color: var(--accent); text-decoration: underli
 .button { display: inline-flex; align-items: center; margin-top: 1.3rem; padding: .65rem 1.15rem; border-radius: .6rem; background: #204f87; color: white; font-weight: 700; text-decoration: none; }
 .button:hover { background: #123d6e; }
 figure { margin: 0; }
-.sample { padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: 0 16px 40px #15416e13; }
-.sample h2 { font-size: 1.15rem; }
-.balance { font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 750; color: #184c83; font-variant-numeric: tabular-nums; margin-top: .3rem; }
-.totals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1rem; margin: .8rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); }
-.totals dt { font-size: .875rem; color: var(--muted); }
-.totals dd { margin: 0; font-weight: 700; }
+/* Light theme of the app's monthly balance card. */
+.sample {
+  padding: 1rem;
+  background: #fff;
+  color: #171d1b;
+  border: 1px solid #bfc9c4;
+  border-radius: .75rem;
+}
+.sample h2, .sample dt {
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.43;
+  letter-spacing: .1px;
+}
+.balance {
+  margin-top: .25rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.29;
+}
+.sample .balance, .sample .income dd { color: #006380; }
+.sample .expense dd { color: #ba1a1a; }
+.totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: .71875rem 0 0;
+  padding-top: .71875rem;
+  border-top: 1px solid #bfc9c4;
+}
+.totals dd {
+  margin: .125rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.27;
+}
 figcaption { padding-top: .6rem; color: var(--muted); font-size: .875rem; }
 .features { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .features h2 { margin-bottom: 1.25rem; }
@@ -102,10 +132,10 @@ footer .brand { font-size: .95rem; }
       <figure>
         <div class="sample">
           <h2>月間収支</h2>
-          <p class="balance">＋24,800 円</p>
+          <p class="balance">+24,800円</p>
           <dl class="totals">
-            <div><dt>収入</dt><dd>220,000 円</dd></div>
-            <div><dt>支出</dt><dd>195,200 円</dd></div>
+            <div class="expense"><dt>支出</dt><dd>195,200円</dd></div>
+            <div class="income"><dt>収入</dt><dd>220,000円</dd></div>
           </dl>
         </div>
         <figcaption>表示例（サンプルデータ）</figcaption>

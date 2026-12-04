@@ -59,7 +59,32 @@ figcaption { padding-top: .6rem; color: var(--muted); font-size: .875rem; }
 .page-heading h1 { font-size: clamp(1.8rem, 4.8vw, 3rem); letter-spacing: -.04em; }
 .page-heading p { color: var(--muted); margin-top: .65rem; }
 .document { max-width: 49rem; padding-block: 2rem 4rem; }
-.contents { padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: .75rem; }
+.contents { border: 1px solid var(--line); border-radius: .75rem; }
+.document .contents ol { margin: 0; padding: 0; list-style: none; }
+.document .contents li + li { margin-top: 0; border-top: 1px solid var(--line); }
+.contents a {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: .65rem;
+  min-height: 3.25rem;
+  padding: .65rem clamp(.75rem, 3vw, 1.1rem);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.contents li:first-child a { border-radius: .7rem .7rem 0 0; }
+.contents li:last-child a { border-radius: 0 0 .7rem .7rem; }
+.contents a:hover, .contents a:focus-visible { background: var(--ice); }
+.contents a:focus-visible { outline-offset: -3px; }
+.contents-number { color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
+.contents-arrow {
+  width: .48rem;
+  height: .48rem;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  justify-self: center;
+  transform: rotate(45deg);
+}
 .document section { padding-block: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .document h2 { margin-bottom: .65rem; font-size: 1.3rem; }
 .document ul, .document ol { padding-left: 1.4rem; margin: .6rem 0; }
@@ -94,7 +119,15 @@ footer .brand { font-size: .95rem; }
 
     <div class="page-heading"><div class="wrap"><h1>サポート</h1><p>近日公開予定の「かんたん家計簿」の使い方をご案内します。</p></div></div>
     <div class="wrap document">
-      <nav class="contents" aria-label="このページの目次"><ul><li><a href="#getting-started">基本的な使い方</a></li><li><a href="#backup">機種変更・バックアップと復元</a></li><li><a href="#purchases">広告非表示・購入の復元</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#contact">お問い合わせ</a></li></ul></nav>
+      <nav class="contents" aria-label="このページの目次">
+        <ol role="list">
+          <li><a href="#getting-started"><span class="contents-number" aria-hidden="true">01</span><span>基本的な使い方</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#backup"><span class="contents-number" aria-hidden="true">02</span><span>機種変更・バックアップと復元</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#purchases"><span class="contents-number" aria-hidden="true">03</span><span>広告非表示・購入の復元</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#faq"><span class="contents-number" aria-hidden="true">04</span><span>よくある質問</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="#contact"><span class="contents-number" aria-hidden="true">05</span><span>お問い合わせ</span><span class="contents-arrow" aria-hidden="true"></span></a></li>
+        </ol>
+      </nav>
       <section id="getting-started"><h2>基本的な使い方</h2>
       <ol>
         <li>「カレンダー」または「収支」で「取引を追加」をタップします。</li>
