@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="会員登録なしで使える無料の家計簿。iPhone・Android向けに近日公開予定です。">
+  <link rel="canonical" href="https://kantan-apps.github.io/kakeibo/">
+  <title>かんたん家計簿</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #102943; --muted: #405971; --accent: #174f91;
+  --line: #d4e3f2; --ice: #edf6ff; --paper: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--ink); background: var(--paper); line-height: 1.8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid #2769bc; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.45; }
+p + p { margin-top: .85rem; }
+.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.skip { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .5rem 1rem; background: white; transform: translateY(-180%); }
+.skip:focus { transform: none; }
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: .2rem 1.25rem; justify-content: space-between; flex-wrap: wrap; padding-block: .7rem; }
+.brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; color: var(--ink); text-decoration: none; min-height: 44px; }
+.mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .65rem; background: #245b99; color: white; font-size: .875rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding: 0; margin: 0; list-style: none; }
+nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; color: var(--ink); text-decoration: none; }
+nav a:hover, nav [aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
+.hero { background: linear-gradient(115deg, #f7fbff, #e7f3ff); border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.8rem, 8vw, 6.75rem); }
+.status { color: var(--accent); font-size: .9rem; font-weight: 700; margin-bottom: .65rem; }
+.hero h1 { font-size: clamp(2rem, 5.4vw, 4.4rem); letter-spacing: -.045em; }
+.lead { margin-top: 1rem; max-width: 31rem; color: var(--muted); }
+.button { display: inline-flex; align-items: center; margin-top: 1.3rem; padding: .65rem 1.15rem; border-radius: .6rem; background: #204f87; color: white; font-weight: 700; text-decoration: none; }
+.button:hover { background: #123d6e; }
+figure { margin: 0; }
+.sample { padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: 0 16px 40px #15416e13; }
+.sample h2 { font-size: 1.15rem; }
+.balance { font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 750; color: #184c83; font-variant-numeric: tabular-nums; margin-top: .3rem; }
+.totals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1rem; margin: .8rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); }
+.totals dt { font-size: .875rem; color: var(--muted); }
+.totals dd { margin: 0; font-weight: 700; }
+figcaption { padding-top: .6rem; color: var(--muted); font-size: .875rem; }
+.features { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.features h2 { margin-bottom: 1.25rem; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.card { border: 1px solid var(--line); border-radius: .8rem; padding: 1.2rem; }
+.card h3 { font-size: 1.12rem; }
+.card p { color: var(--muted); margin-top: .55rem; }
+.note { padding: 1rem 1.2rem; border-radius: .75rem; background: var(--ice); }
+.features .note { margin-top: 1.3rem; }
+.page-heading { background: var(--ice); border-bottom: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4rem); }
+.page-heading h1 { font-size: clamp(1.8rem, 4.8vw, 3rem); letter-spacing: -.04em; }
+.page-heading p { color: var(--muted); margin-top: .65rem; }
+.document { max-width: 49rem; padding-block: 2rem 4rem; }
+.contents { padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: .75rem; }
+.document section { padding-block: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.document h2 { margin-bottom: .65rem; font-size: 1.3rem; }
+.document ul, .document ol { padding-left: 1.4rem; margin: .6rem 0; }
+.document li + li { margin-top: .35rem; }
+details { padding-block: .7rem; border-top: 1px solid var(--line); }
+summary { cursor: pointer; color: var(--accent); font-weight: 700; padding-block: .2rem; }
+details p { margin-top: .45rem; }
+footer { border-top: 1px solid var(--line); background: #f7fbff; }
+footer .brand { font-size: .95rem; }
+@media (max-width: 48rem) {
+  .hero-grid, .feature-grid { grid-template-columns: 1fr; }
+  .sample { max-width: 34rem; }
+}
+@media (max-width: 23rem) {
+  .wrap { width: calc(100% - 1.5rem); }
+  nav ul { column-gap: .65rem; }
+}
+@media print {
+  body > header, footer, .skip, .contents { display: none; }
+  .wrap { width: 100%; }
+  .document section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">家</span>かんたん家計簿</a>
+    <nav aria-label="メインメニュー"><ul><li><a href="index.html" aria-current="page">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
+  </div></header>
+  <main id="main" tabindex="-1">
+
+    <section class="hero"><div class="wrap hero-grid">
+      <div>
+        <p class="status">iPhone・Android向けに近日公開予定</p>
+        <h1>かんたん家計簿</h1>
+        <p class="lead">日々の収入と支出を記録し、カレンダーやグラフで見返せる家計簿です。会員登録なしで、すべての家計簿機能を無料で使えます。</p>
+        <a class="button" href="support.html">使い方を見る</a>
+      </div>
+      <figure>
+        <div class="sample">
+          <h2>月間収支</h2>
+          <p class="balance">＋24,800 円</p>
+          <dl class="totals">
+            <div><dt>収入</dt><dd>220,000 円</dd></div>
+            <div><dt>支出</dt><dd>195,200 円</dd></div>
+          </dl>
+        </div>
+        <figcaption>表示例（サンプルデータ）</figcaption>
+      </figure>
+    </div></section>
+    <section class="wrap features">
+      <h2>かんたん家計簿でできること</h2>
+      <div class="feature-grid">
+        <article class="card"><h3>記録して、見返す</h3><p>取引をカテゴリーに分けて記録し、日ごとの明細や月ごとの収支を確認できます。</p></article>
+        <article class="card"><h3>端末に保存する</h3><p>家計簿は端末に自動保存されます。パスコードで画面をロックでき、対応するiPhoneではFace IDで解除できます。</p></article>
+        <article class="card"><h3>必要なときにバックアップ</h3><p>iPhoneはiCloud Drive、AndroidはGoogle Driveに、手動でバックアップを保存・復元できます。</p></article>
+      </div>
+      <p class="note">アプリ本体は無料です。Google AdMobのバナー広告を表示し、広告非表示は日本で300円の買い切りを予定しています。実際の価格はストアに表示されます。ホーム画面での表示名は「家計簿」です。</p>
+      <div class="note" id="store-links">
+        <h3>配信先</h3>
+        <p>App Store・Google Playで近日公開予定です。</p>
+        <!-- 配信開始後、各ストアの公式掲載URLを入れて下記リンクを表示する。 -->
+        <!-- <p><a href="APP_STORE_URL">App Store</a> · <a href="GOOGLE_PLAY_URL">Google Play</a></p> -->
+        <p>お問い合わせは <a href="mailto:kantan.apps.support@gmail.com">kantan.apps.support@gmail.com</a> まで。</p>
+      </div>
+    </section>
+
+  </main>
+  <footer><div class="wrap bar">
+    <a class="brand" href="index.html">かんたん家計簿</a>
+    <span>運営ブランド：Kantan Apps</span>
+    <nav aria-label="フッターメニュー"><ul><li><a href="index.html" aria-current="page">ホーム</a></li><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></nav>
+  </div></footer>
+</body>
+</html>
