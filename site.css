@@ -67,7 +67,7 @@ a.store:hover { background: var(--pale); }
 .feature { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .75rem; border-top: 1px solid var(--line); padding-top: .9rem; }
 .feature h3 { margin: 0 0 .25rem; font-size: 1.025rem; }
 .feature p { font-size: .95rem; color: var(--muted); }
-.price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .price { padding: 1rem; background: white; border: 1px solid var(--line); border-radius: .75rem; }
 .price dt { color: var(--muted); font-weight: 650; }
 .price dd { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 750; color: var(--blue); }
